@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SPARKMADA | Dashboard KPI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#121414;color:#fff;font-family:'Hanken Grotesk',sans-serif;min-height:100vh}
+body{padding:1.5rem}
+
+/* Glass */
+.g{background:rgba(0,0,0,0.4);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+   border:1px solid rgba(0,251,251,0.2);border-radius:12px;transition:.3s}
+.g:hover{border-color:#00fbfb;box-shadow:0 0 16px rgba(0,251,251,0.18)}
+
+/* Grids */
+.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:1.25rem;margin-bottom:1.25rem}
+.g2{display:grid;grid-template-columns:repeat(6,1fr);gap:1.25rem;margin-bottom:1.25rem}
+.gm{display:grid;grid-template-columns:2fr 1fr;gap:1.25rem}
+@media(max-width:1024px){.g6,.g2{grid-template-columns:repeat(3,1fr)}.gm{grid-template-columns:1fr}}
+@media(max-width:600px){.g6,.g2{grid-template-columns:repeat(2,1fr)}}
+
+/* Typography */
+.mono{font-family:'JetBrains Mono',monospace}
+.sg{font-family:'Space Grotesk',sans-serif}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;
+     font-weight:500;color:#b9cac9;text-transform:uppercase}
+.v-xl{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;line-height:1;color:#fff}
+.v-lg{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;line-height:1;color:#fff}
+.v-md{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;color:#fff}
+.cyan{color:#00fbfb}
+.muted{color:#b9cac9}
+.err{color:#ffb4ab}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;
+           display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.dot{width:6px;height:22px;border-radius:3px;flex-shrink:0}
+
+/* Header */
+.header{padding:1.25rem 1.5rem;border-left:4px solid #00fbfb;margin-bottom:1.25rem;
+        position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;right:0;top:0;width:30%;height:100%;
+               background:linear-gradient(to left,rgba(0,251,251,0.07),transparent)}
+.header h1{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin-bottom:.2rem}
+.badge-ts{display:inline-flex;align-items:center;background:rgba(0,79,79,0.3);color:#00fbfb;
+          padding:.35rem .9rem;border-radius:999px;border:1px solid rgba(0,251,251,0.3);
+          font-size:12px;margin-top:.6rem}
+
+/* KPI cards */
+.kc{padding:1.25rem;cursor:default}
+.kc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.85rem}
+.ico{font-family:'Material Symbols Outlined';font-size:22px;font-variation-settings:'FILL' 0,'wght' 400}
+.trend{margin-top:.4rem;font-size:9px;display:flex;align-items:center;gap:3px}
+.sub{margin-top:.4rem;font-size:9px;color:#b9cac9}
+
+/* KPI2 cards */
+.kc2{padding:.9rem;display:flex;flex-direction:column;align-items:center;
+     justify-content:center;text-align:center;gap:.4rem}
+.pbar-track{width:100%;height:4px;background:rgba(255,255,255,0.1);border-radius:999px}
+.pbar{height:100%;border-radius:999px;background:#00fbfb;box-shadow:0 0 8px rgba(0,251,251,0.5)}
+
+/* Table */
+.tw{overflow-x:auto;margin-top:.25rem}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{border-bottom:1px solid rgba(0,251,251,0.2)}
+th{padding:.65rem .5rem;text-align:left}
+.ca-row td{padding:.65rem .5rem;border-bottom:1px solid rgba(0,251,251,0.07);transition:background .2s}
+.ca-row:hover td{background:rgba(0,251,251,0.05)}
+tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,251,0.35);
+         background:rgba(0,251,251,0.04)}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;
+       font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.badge.ok{background:rgba(0,112,112,0.2);color:#00fbfb;border:1px solid rgba(0,251,251,0.3)}
+.badge.faible{background:rgba(147,0,10,0.2);color:#ffb4ab;border:1px solid rgba(255,180,171,0.3)}
+.badge .ico{font-size:11px}
+
+/* Pipeline */
+.pipe-row{position:relative;overflow:hidden;border-radius:6px;margin-bottom:.45rem;cursor:default}
+.pipe-row.lost{border:1px solid rgba(255,180,171,0.45);margin-top:.9rem}
+.pipe-row.inscrit{border:1px solid #00fbfb;box-shadow:0 0 10px rgba(0,251,251,0.18)}
+.pipe-bg{position:absolute;top:0;left:0;height:100%}
+.pipe-inner{position:relative;z-index:1;display:flex;justify-content:space-between;
+            align-items:center;padding:.6rem .75rem}
+.pipe-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;color:#e2e2e2}
+.pipe-val{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#fff}
+.right-col{display:flex;flex-direction:column;gap:1.25rem}
+
+/* Paiements */
+.pai-row{margin-bottom:.85rem}
+.pai-lbl{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;
+         font-size:9px;letter-spacing:.08em;margin-bottom:.4rem}
+.pai-track{width:100%;background:rgba(255,255,255,0.1);height:7px;border-radius:999px;overflow:hidden}
+.pai-bar{height:100%;border-radius:999px;transition:width .4s}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:rgba(0,251,251,0.3);border-radius:10px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="g header">
+  <div style="position:relative;z-index:1">
+    <h1 class="sg">TABLEAU DE BORD KPI — Direction</h1>
+    <p class="lbl" style="margin-top:.2rem">Données 2024-2025 | Devise : Ariary (MGA)</p>
+    <div class="badge-ts mono">Mise à jour : ${ts}</div>
+  </div>
+</div>
+
+<!-- KPI PRIMARY -->
+<div class="g6">
+  <div class="g kc">
+    <div class="kc-head">
+      <span class="lbl">Total Apprenants</span>
+      <span class="ico cyan">group</span>
+    </div>
+    <div class="v-xl">${totalApprenants}</div>
+    <div class="trend" style="color:${trendUp ? '#00dddd' : '#ffb4ab'}">
+      <span class="ico" style="font-size:13px">${trendUp ? 'trending_up' : 'trending_down'}</span>
+      ${trendLabel}
+    </div>
+  </div>
+  <div class="g kc">
+    <div class="kc-head">
+      <span class="lbl">Apprenants Actifs</span>
+      <span class="ico" style="color:#00e676">check_circle</span>
+    </div>
+    <div class="v-xl">${apprenantsActifs}</div>
+    <div class="sub">${pctActifs}% du total</div>
+  </div>
+  <div class="g kc">
+    <div class="kc-head">
+      <span class="lbl">Total Inscriptions</span>
+      <span class="ico cyan">assignment</span>
+    </div>
+    <div class="v-xl">${totalInscriptions}</div>
+    <div class="sub">Cycle académique actuel</div>
+  </div>
+  <div class="g kc" style="border-top:2px solid #00fbfb">
+    <div class="kc-head">
+      <span class="lbl">CA Encaissé (MGA)</span>
+      <span class="ico cyan">payments</span>
+    </div>
+    <div class="v-lg">${fmtMga(caEncaisse)}</div>
+    <div class="sub cyan" style="font-weight:700;font-size:10px">MGA TOTAL</div>
+  </div>
+  <div class="g kc" style="border-top:2px solid #ffb4ab">
+    <div class="kc-head">
+      <span class="lbl">Reste à Encaisser</span>
+      <span class="ico err">warning</span>
+    </div>
+    <div class="v-lg">${fmtMga(resteEncaisser)}</div>
+    <div class="sub err">Action requise</div>
+  </div>
+  <div class="g kc">
+    <div class="kc-head">
+      <span class="lbl">Nb Prospects</span>
+      <span class="ico cyan">query_stats</span>
+    </div>
+    <div class="v-xl">${nbProspects}</div>
+    <div class="sub">Conversion pipeline</div>
+  </div>
+</div>
+
+<!-- KPI SECONDARY -->
+<div class="g2">
+  <div class="g kc2">
+    <span class="lbl">Diplômés</span>
+    <span class="v-md">${diplomes}</span>
+  </div>
+  <div class="g kc2">
+    <span class="lbl">Taux Complétion</span>
+    <div class="pbar-track" style="width:80%">
+      <div class="pbar" style="width:${Math.min(tauxCompletion,100)}%"></div>
+    </div>
+    <span class="v-md cyan">${(tauxCompletion.toFixed ? tauxCompletion.toFixed(1) : tauxCompletion).toString().replace('.',',')}%</span>
+  </div>
+  <div class="g kc2">
+    <span class="lbl">Formations Actives</span>
+    <span class="v-md">${formationsActives}</span>
+  </div>
+  <div class="g kc2">
+    <span class="lbl">Nb Formateurs</span>
+    <span class="v-md">${nbFormateurs}</span>
+  </div>
+  <div class="g kc2">
+    <span class="lbl">Abandons</span>
+    <span class="v-md err">${abandons}</span>
+  </div>
+  <div class="g kc2">
+    <span class="lbl">Taux Conversion</span>
+    <span class="v-md cyan">${(tauxConversion.toFixed ? tauxConversion.toFixed(1) : tauxConversion).toString().replace('.',',')}%</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="gm">
+  <!-- CA TABLE -->
+  <div class="g" style="padding:1.5rem">
+    <div class="sec-title sg">
+      <span class="dot" style="background:#00fbfb;box-shadow:0 0 8px rgba(0,251,251,0.5)"></span>
+      CHIFFRE D'AFFAIRES PAR FORMATION
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th class="lbl">Formation</th>
+            <th class="lbl">Inscrits</th>
+            <th class="lbl">CA Potentiel</th>
+            <th class="lbl">CA Encaissé</th>
+            <th class="lbl">Taux Rec.</th>
+            <th class="lbl">Statut</th>
+          </tr>
+        </thead>
+        <tbody>${caRowsHtml}</tbody>
+        <tfoot>
+          <tr>
+            <td>TOTAL</td>
+            <td>${totInscrits}</td>
+            <td>${fmtMga(totPotentiel)}</td>
+            <td class="cyan">${fmtMga(totEncaisse)}</td>
+            <td>${tauxRecGlob.replace('.',',')}%</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- RIGHT COL -->
+  <div class="right-col">
+    <!-- Pipeline -->
+    <div class="g" style="padding:1.5rem">
+      <div class="sec-title sg">
+        <span class="dot" style="background:#7ad5d5;box-shadow:0 0 8px rgba(122,213,213,0.4)"></span>
+        PIPELINE CONVERSION
+      </div>
+      ${pipeHtml}
+    </div>
+    <!-- Paiements -->
+    <div class="g" style="padding:1.5rem">
+      <div class="sec-title sg">
+        <span class="dot" style="background:#b2cbd0;box-shadow:0 0 6px rgba(178,203,208,0.4)"></span>
+        RÉPARTITION PAIEMENTS
+      </div>
+      ${paiHtml}
+    </div>
+  </div>
+</div>
+
+</body>
+</html>`;
