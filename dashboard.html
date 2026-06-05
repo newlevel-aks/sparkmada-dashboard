@@ -106,7 +106,7 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
   <div style="position:relative;z-index:1">
     <h1 class="sg">TABLEAU DE BORD KPI — Direction</h1>
     <p class="lbl" style="margin-top:.2rem">Données 2024-2025 | Devise : Ariary (MGA)</p>
-    <div class="badge-ts mono">Mise à jour : ${ts}</div>
+    <div class="badge-ts mono">Mise à jour : 05/06/2026 | 17:24</div>
   </div>
 </div>
 
@@ -117,10 +117,10 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
       <span class="lbl">Total Apprenants</span>
       <span class="ico cyan">group</span>
     </div>
-    <div class="v-xl">${totalApprenants}</div>
-    <div class="trend" style="color:${trendUp ? '#00dddd' : '#ffb4ab'}">
-      <span class="ico" style="font-size:13px">${trendUp ? 'trending_up' : 'trending_down'}</span>
-      ${trendLabel}
+    <div class="v-xl">60</div>
+    <div class="trend" style="color:#00dddd">
+      <span class="ico" style="font-size:13px">trending_up</span>
+      +0% vs last month
     </div>
   </div>
   <div class="g kc">
@@ -128,15 +128,15 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
       <span class="lbl">Apprenants Actifs</span>
       <span class="ico" style="color:#00e676">check_circle</span>
     </div>
-    <div class="v-xl">${apprenantsActifs}</div>
-    <div class="sub">${pctActifs}% du total</div>
+    <div class="v-xl">31</div>
+    <div class="sub">51.7% du total</div>
   </div>
   <div class="g kc">
     <div class="kc-head">
       <span class="lbl">Total Inscriptions</span>
       <span class="ico cyan">assignment</span>
     </div>
-    <div class="v-xl">${totalInscriptions}</div>
+    <div class="v-xl">117</div>
     <div class="sub">Cycle académique actuel</div>
   </div>
   <div class="g kc" style="border-top:2px solid #00fbfb">
@@ -144,7 +144,7 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
       <span class="lbl">CA Encaissé (MGA)</span>
       <span class="ico cyan">payments</span>
     </div>
-    <div class="v-lg">${fmtMga(caEncaisse)}</div>
+    <div class="v-lg">9 949 000</div>
     <div class="sub cyan" style="font-weight:700;font-size:10px">MGA TOTAL</div>
   </div>
   <div class="g kc" style="border-top:2px solid #ffb4ab">
@@ -152,7 +152,7 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
       <span class="lbl">Reste à Encaisser</span>
       <span class="ico err">warning</span>
     </div>
-    <div class="v-lg">${fmtMga(resteEncaisser)}</div>
+    <div class="v-lg">4 111 000</div>
     <div class="sub err">Action requise</div>
   </div>
   <div class="g kc">
@@ -160,7 +160,7 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
       <span class="lbl">Nb Prospects</span>
       <span class="ico cyan">query_stats</span>
     </div>
-    <div class="v-xl">${nbProspects}</div>
+    <div class="v-xl">30</div>
     <div class="sub">Conversion pipeline</div>
   </div>
 </div>
@@ -169,30 +169,30 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
 <div class="g2">
   <div class="g kc2">
     <span class="lbl">Diplômés</span>
-    <span class="v-md">${diplomes}</span>
+    <span class="v-md">3</span>
   </div>
   <div class="g kc2">
     <span class="lbl">Taux Complétion</span>
     <div class="pbar-track" style="width:80%">
-      <div class="pbar" style="width:${Math.min(tauxCompletion,100)}%"></div>
+      <div class="pbar" style="width:33.3%"></div>
     </div>
-    <span class="v-md cyan">${(tauxCompletion.toFixed ? tauxCompletion.toFixed(1) : tauxCompletion).toString().replace('.',',')}%</span>
+    <span class="v-md cyan">33,3%</span>
   </div>
   <div class="g kc2">
     <span class="lbl">Formations Actives</span>
-    <span class="v-md">${formationsActives}</span>
+    <span class="v-md">8</span>
   </div>
   <div class="g kc2">
     <span class="lbl">Nb Formateurs</span>
-    <span class="v-md">${nbFormateurs}</span>
+    <span class="v-md">8</span>
   </div>
   <div class="g kc2">
     <span class="lbl">Abandons</span>
-    <span class="v-md err">${abandons}</span>
+    <span class="v-md err">12</span>
   </div>
   <div class="g kc2">
     <span class="lbl">Taux Conversion</span>
-    <span class="v-md cyan">${(tauxConversion.toFixed ? tauxConversion.toFixed(1) : tauxConversion).toString().replace('.',',')}%</span>
+    <span class="v-md cyan">16,7%</span>
   </div>
 </div>
 
@@ -216,14 +216,70 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
             <th class="lbl">Statut</th>
           </tr>
         </thead>
-        <tbody>${caRowsHtml}</tbody>
+        <tbody><tr class="ca-row">
+    <td>Gouvernance numérique</td>
+    <td>12</td>
+    <td>2 160 000</td>
+    <td class="cyan">1 332 000</td>
+    <td>61,7%</td>
+    <td><span class="badge faible"><span class="ico">warning</span> FAIBLE</span></td>
+  </tr><tr class="ca-row">
+    <td>Business & Agroécologie</td>
+    <td>10</td>
+    <td>1 500 000</td>
+    <td class="cyan">1 065 000</td>
+    <td>71,0%</td>
+    <td><span class="badge ok"><span class="ico">check</span> OK</span></td>
+  </tr><tr class="ca-row">
+    <td>Legal design</td>
+    <td>7</td>
+    <td>1 400 000</td>
+    <td class="cyan">740 000</td>
+    <td>52,9%</td>
+    <td><span class="badge faible"><span class="ico">warning</span> FAIBLE</span></td>
+  </tr><tr class="ca-row">
+    <td>Communication digitale</td>
+    <td>12</td>
+    <td>1 560 000</td>
+    <td class="cyan">1 079 000</td>
+    <td>69,2%</td>
+    <td><span class="badge faible"><span class="ico">warning</span> FAIBLE</span></td>
+  </tr><tr class="ca-row">
+    <td>Anglais professionnel</td>
+    <td>10</td>
+    <td>900 000</td>
+    <td class="cyan">639 000</td>
+    <td>71,0%</td>
+    <td><span class="badge ok"><span class="ico">check</span> OK</span></td>
+  </tr><tr class="ca-row">
+    <td>Parcours vers l'emploi</td>
+    <td>15</td>
+    <td>1 500 000</td>
+    <td class="cyan">1 050 000</td>
+    <td>70,0%</td>
+    <td><span class="badge ok"><span class="ico">check</span> OK</span></td>
+  </tr><tr class="ca-row">
+    <td>Leadership</td>
+    <td>12</td>
+    <td>2 640 000</td>
+    <td class="cyan">2 112 000</td>
+    <td>80,0%</td>
+    <td><span class="badge ok"><span class="ico">check</span> OK</span></td>
+  </tr><tr class="ca-row">
+    <td>Développement personnel</td>
+    <td>20</td>
+    <td>2 400 000</td>
+    <td class="cyan">1 932 000</td>
+    <td>80,5%</td>
+    <td><span class="badge ok"><span class="ico">check</span> OK</span></td>
+  </tr></tbody>
         <tfoot>
           <tr>
             <td>TOTAL</td>
-            <td>${totInscrits}</td>
-            <td>${fmtMga(totPotentiel)}</td>
-            <td class="cyan">${fmtMga(totEncaisse)}</td>
-            <td>${tauxRecGlob.replace('.',',')}%</td>
+            <td>98</td>
+            <td>14 060 000</td>
+            <td class="cyan">9 949 000</td>
+            <td>70,8%</td>
             <td></td>
           </tr>
         </tfoot>
@@ -239,7 +295,48 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
         <span class="dot" style="background:#7ad5d5;box-shadow:0 0 8px rgba(122,213,213,0.4)"></span>
         PIPELINE CONVERSION
       </div>
-      ${pipeHtml}
+      
+    <div class="pipe-row">
+      <div class="pipe-bg" style="width:100%;background:rgba(0,251,251,0.18)"></div>
+      <div class="pipe-inner" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.15)">
+        <span class="pipe-lbl">LEAD</span>
+        <span class="pipe-val">8 [26,7%]</span>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-bg" style="width:60%;background:rgba(0,251,251,0.18)"></div>
+      <div class="pipe-inner" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.15)">
+        <span class="pipe-lbl">CONTACTÉ</span>
+        <span class="pipe-val">2 [6,7%]</span>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-bg" style="width:40%;background:rgba(0,251,251,0.18)"></div>
+      <div class="pipe-inner" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.15)">
+        <span class="pipe-lbl">INTÉRESSÉ</span>
+        <span class="pipe-val">5 [16,7%]</span>
+      </div>
+    </div>
+    <div class="pipe-row">
+      <div class="pipe-bg" style="width:30%;background:rgba(0,251,251,0.18)"></div>
+      <div class="pipe-inner" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.15)">
+        <span class="pipe-lbl">PROPOSITION ENVOYÉE</span>
+        <span class="pipe-val">4 [13,3%]</span>
+      </div>
+    </div>
+    <div class="pipe-row inscrit">
+      <div class="pipe-bg" style="width:20%;background:rgba(0,251,251,0.35)"></div>
+      <div class="pipe-inner" style="background:rgba(0,251,251,0.08)">
+        <span class="pipe-lbl" style="color:#00fbfb">INSCRIT</span>
+        <span class="pipe-val">5 [16,7%]</span>
+      </div>
+    </div>
+    <div class="pipe-row lost">
+      <div class="pipe-inner">
+        <span class="pipe-lbl" style="color:#ffb4ab">PERDU</span>
+        <span class="pipe-val" style="color:#ffb4ab">6 [20,0%]</span>
+      </div>
+    </div>
     </div>
     <!-- Paiements -->
     <div class="g" style="padding:1.5rem">
@@ -247,10 +344,26 @@ tfoot td{padding:.65rem .5rem;font-weight:700;border-top:2px solid rgba(0,251,25
         <span class="dot" style="background:#b2cbd0;box-shadow:0 0 6px rgba(178,203,208,0.4)"></span>
         RÉPARTITION PAIEMENTS
       </div>
-      ${paiHtml}
+      
+  <div class="pai-row">
+    <div class="pai-lbl"><span>MVola</span><span class="muted">45,3%</span></div>
+    <div class="pai-track"><div class="pai-bar" style="width:45.3%;background:#00fbfb;box-shadow:0 0 8px rgba(0,251,251,0.5)"></div></div>
+  </div>
+  <div class="pai-row">
+    <div class="pai-lbl"><span>Orange Money</span><span class="muted">20,0%</span></div>
+    <div class="pai-track"><div class="pai-bar" style="width:20%;background:#7ad5d5;box-shadow:0 0 8px rgba(122,213,213,0.4)"></div></div>
+  </div>
+  <div class="pai-row">
+    <div class="pai-lbl"><span>Virement bancaire</span><span class="muted">13,6%</span></div>
+    <div class="pai-track"><div class="pai-bar" style="width:13.6%;background:#b2cbd0"></div></div>
+  </div>
+  <div class="pai-row">
+    <div class="pai-lbl"><span>Espèces</span><span class="muted">21,1%</span></div>
+    <div class="pai-track"><div class="pai-bar" style="width:21.1%;background:rgba(255,255,255,0.5)"></div></div>
+  </div>
     </div>
   </div>
 </div>
 
 </body>
-</html>`;
+</html>
